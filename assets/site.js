@@ -213,7 +213,8 @@
   var nav = document.getElementById('nav');
   document.getElementById('burger').addEventListener('click', function () { nav.classList.toggle('open'); });
   nav.querySelectorAll('.links a, .nav > .btn').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
-  document.getElementById('form').addEventListener('submit', function (e) {
+  var form = document.getElementById('form');          // only on the main page
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault(); document.getElementById('sent').classList.add('show');
   });
   document.getElementById('yr').textContent = new Date().getFullYear();

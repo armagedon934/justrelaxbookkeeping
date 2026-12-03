@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Just Relax Bookkeeping — Automation for bookkeepers</title>
 <meta name="description" content="Bookkeeping automation built by bookkeepers. Paper bills, handwritten invoices and statements into QuickBooks Online — you approve every entry.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SbHcTVfeq/vE8zG6NVYbM5YozY0qFm6HwKO4K5hDVQk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SbHcTVfeq/vE8zG6NVYbM5YozY0qFm6HwKO4K5hDVQk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://formspree.io; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,10 @@
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 00-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 13l18-8-6 16-3-6z"/><path d="M12 15l3-3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></symbol>
 </svg>
 
 <!-- soft background (changes with the design panel) -->
@@ -67,12 +71,13 @@
     <a class="logo" href="#top" aria-label="Just Relax Bookkeeping"><img class="logo-img" src="assets/logo-mark.png" alt=""><span class="lw"><b>JUST RELAX</b><small>BOOKKEEPING</small></span></a>
     <nav class="links">
       <a href="#how">How it works</a>
-      <a href="#what">What we automate</a>
+      <a href="#what">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="#about">About us</a>
+      <a class="dlnav" href="download.html"><svg class="ic"><use href="#i-down"/></svg>Download</a>
     </nav>
-    <a class="btn" href="#trial">Try it free</a>
+    <a class="btn" href="download.html">Try it free</a>
     <button class="burger" aria-label="Menu" id="burger"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
 </header>
@@ -85,15 +90,15 @@
     <div class="hero-copy">
       <span class="eyebrow rv"><span class="dot"></span>Built by bookkeepers, for bookkeepers</span>
       <h1 class="rv" style="--d:1">Stop typing bills into QuickBooks <span class="u">by hand<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C40 4 80 4 120 10 S180 16 197 6"/></svg></span></h1>
-      <p class="lead rv" style="--d:2">We set up automation around the way your office already works. Paper bills, handwritten invoices and statements of every kind go into QuickBooks Online — and you check every entry before it's saved.</p>
+      <p class="lead rv" style="--d:2">Drop in the papers and say what you need — <b>“enter these bills”</b>. Just Relax Assistant fills in your QuickBooks Online while you watch: paper bills, phone photos, handwritten invoices and bank statements. Every total is checked to the cent before it saves.</p>
       <div class="actions rv" style="--d:3">
-        <a class="btn" href="#trial">Try it free for 14 days <svg class="ic go"><use href="#i-arrow"/></svg></a>
-        <a class="btn ghost" href="#demo"><span class="play"><svg class="ic fill"><use href="#i-play"/></svg></span>Watch the 2-min demo</a>
+        <a class="btn" href="download.html">Try it free for 14 days <svg class="ic go"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#demo"><span class="play"><svg class="ic fill"><use href="#i-play"/></svg></span>Watch the demo</a>
       </div>
       <div class="checks rv" style="--d:4">
         <span><svg class="ic"><use href="#i-check"/></svg>QuickBooks Online</span>
         <span><svg class="ic"><use href="#i-check"/></svg>AI included</span>
-        <span><svg class="ic"><use href="#i-check"/></svg>No long contracts</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>No card for the trial</span>
       </div>
     </div>
 
@@ -152,14 +157,20 @@
     <span><svg class="ic"><use href="#i-scale"/></svg>Reconciles <b>any statement</b></span>
     <span><svg class="ic"><use href="#i-leaf"/></svg>Canadian <b>HST / GST</b></span>
     <span><svg class="ic"><use href="#i-eye"/></svg><b>You approve</b> every entry</span>
-    <span><svg class="ic"><use href="#i-sliders"/></svg>Set up for <b>your office</b></span>
+    <span><svg class="ic"><use href="#i-sliders"/></svg>Learns <b>your office's rules</b></span>
+    <span><svg class="ic"><use href="#i-phone"/></svg>Photos <b>from your phone</b></span>
+    <span><svg class="ic"><use href="#i-shield"/></svg>Catches <b>duplicates</b></span>
+    <span><svg class="ic"><use href="#i-plane"/></svg><b>Autopilot</b> while you're away</span>
     <span><svg class="ic"><use href="#i-check"/></svg>Works with <b>QuickBooks Online</b></span>
     <span><svg class="ic"><use href="#i-file"/></svg>Reads <b>PDFs, scans and photos</b></span>
     <span><svg class="ic"><use href="#i-hand"/></svg>Handles <b>handwritten</b> invoices</span>
     <span><svg class="ic"><use href="#i-scale"/></svg>Reconciles <b>any statement</b></span>
     <span><svg class="ic"><use href="#i-leaf"/></svg>Canadian <b>HST / GST</b></span>
     <span><svg class="ic"><use href="#i-eye"/></svg><b>You approve</b> every entry</span>
-    <span><svg class="ic"><use href="#i-sliders"/></svg>Set up for <b>your office</b></span>
+    <span><svg class="ic"><use href="#i-sliders"/></svg>Learns <b>your office's rules</b></span>
+    <span><svg class="ic"><use href="#i-phone"/></svg>Photos <b>from your phone</b></span>
+    <span><svg class="ic"><use href="#i-shield"/></svg>Catches <b>duplicates</b></span>
+    <span><svg class="ic"><use href="#i-plane"/></svg><b>Autopilot</b> while you're away</span>
   </div>
 </div>
 
@@ -265,15 +276,16 @@
     <div class="center head">
       <span class="eyebrow rv">How it works</span>
       <h2 class="rv" style="--d:1">Made around <em>your office</em>, not the other way round</h2>
-      <p class="lead rv" style="--d:2">Every office is different, so we set the app up for your office.</p>
+      <p class="lead rv" style="--d:2">No training course. You talk to it like to a helper at the next desk — and it follows your office's way of doing things.</p>
     </div>
     <div class="steps rv" id="steps">
-      <div class="step" style="--si:0"><div class="sbub"><svg class="ic"><use href="#i-headset"/></svg><b>1</b></div><h3>Free 20-min call</h3><p>Tell us what takes the most time.</p></div>
-      <div class="step" style="--si:1"><div class="sbub"><svg class="ic"><use href="#i-eye"/></svg><b>2</b></div><h3>We watch how you work</h3><p>A short screen share with a few real documents.</p></div>
-      <div class="step" style="--si:2"><div class="sbub"><svg class="ic"><use href="#i-sliders"/></svg><b>3</b></div><h3>We set it up</h3><p>Your vendors, accounts, taxes and rules.</p></div>
-      <div class="step" style="--si:3"><div class="sbub"><svg class="ic"><use href="#i-docs"/></svg><b>4</b></div><h3>Test on your papers</h3><p>Side by side with you until you trust it.</p></div>
-      <div class="step" style="--si:4"><div class="sbub"><svg class="ic"><use href="#i-heart"/></svg><b>5</b></div><h3>Use it, we support it</h3><p>Updates, and a real bookkeeper on the phone.</p></div>
+      <div class="step" style="--si:0"><div class="sbub"><svg class="ic"><use href="#i-down"/></svg><b>1</b></div><h3>Download and try</h3><p>Installs in a minute. 14 days free, no card.</p></div>
+      <div class="step" style="--si:1"><div class="sbub"><svg class="ic"><use href="#i-lock"/></svg><b>2</b></div><h3>Open QuickBooks in it</h3><p>You sign in yourself. It never sees your password.</p></div>
+      <div class="step" style="--si:2"><div class="sbub"><svg class="ic"><use href="#i-docs"/></svg><b>3</b></div><h3>Drop the papers in</h3><p>PDFs, scans, phone photos. Say “enter these bills”.</p></div>
+      <div class="step" style="--si:3"><div class="sbub"><svg class="ic"><use href="#i-eye"/></svg><b>4</b></div><h3>Check the first ones</h3><p>It shows every field and asks before the first saves.</p></div>
+      <div class="step" style="--si:4"><div class="sbub"><svg class="ic"><use href="#i-plane"/></svg><b>5</b></div><h3>Let it work</h3><p>Or switch on Autopilot, leave, and come back to a report.</p></div>
     </div>
+    <p class="center muted rv" style="margin-top:22px">Want a hand setting it up? <a href="#contact">Book a free 20-minute call</a> — a bookkeeper sets it up with you, on your own papers.</p>
   </div>
 </section>
 
@@ -358,6 +370,19 @@
       </div>
 
     </div>
+
+    <div class="center head" style="margin-top:clamp(48px,7vw,80px)">
+      <span class="eyebrow rv">And the little things</span>
+      <h2 class="rv" style="--d:1">What makes it <em>a joy to use</em></h2>
+    </div>
+    <div class="grid g3 perks">
+      <div class="card hov rv"><div class="ibadge"><svg class="ic"><use href="#i-plane"/></svg></div><h3>Autopilot</h3><p>Give it the October folder and leave. It works to the end by your rules — never deletes, voids or sends — and leaves a plain report: what it saved, what it decided itself, and what needs you.</p></div>
+      <div class="card hov rv" style="--d:1"><div class="ibadge"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Duplicates caught</h3><p>The same bill sent twice, or a photo of a bill already entered? It finds it in QuickBooks first and doesn't enter it again.</p></div>
+      <div class="card hov rv" style="--d:2"><div class="ibadge"><svg class="ic"><use href="#i-phone"/></svg></div><h3>Photos from your phone</h3><p>Press <b>From phone</b>, scan the code, snap the receipts. They're in the program in seconds — no cables, no e-mailing yourself.</p></div>
+      <div class="card hov rv"><div class="ibadge"><svg class="ic"><use href="#i-sliders"/></svg></div><h3>Learns your rules</h3><p>Correct it once — “Esso is always Vehicle fuel” — and it remembers. Your office's way, every time.</p></div>
+      <div class="card hov rv" style="--d:1"><div class="ibadge"><svg class="ic"><use href="#i-office"/></svg></div><h3>Each client kept apart</h3><p>Every client company has its own memory, names, tax and rules. Nothing mixes between clients.</p></div>
+      <div class="card hov rv" style="--d:2"><div class="ibadge"><svg class="ic"><use href="#i-docs"/></svg></div><h3>Excel books and PDF tools</h3><p>Monthly and quarterly workbooks from statements and receipts. Split, join and turn PDF pages — in one sentence.</p></div>
+    </div>
   </div>
 </section>
 
@@ -381,8 +406,9 @@
         <p class="muted" style="margin:14px 0 0;font-size:.95rem">That's a working day saved every month for each person entering data.</p>
       </div>
       <div class="video rv" style="--d:1">
-        <div class="vbar"><i></i><i></i><i></i>&nbsp; demo · 2 min</div>
+        <div class="vbar"><i></i><i></i><i></i>&nbsp; demo · 1½ min · sample company</div>
         <div class="vbody">
+          <img class="vposter" src="assets/demo-poster.jpg" alt="">
           <button class="bigplay" aria-label="Play demo"><svg class="ic fill"><use href="#i-play"/></svg></button>
           <div class="vcap">A stack of bills goes into QuickBooks <span class="ph">video here</span></div>
         </div>
@@ -400,7 +426,7 @@
     </div>
     <div class="grid g3">
       <div class="card hov rv"><div class="ibadge"><svg class="ic"><use href="#i-eye"/></svg></div><h3>You approve every entry</h3><p>Nothing goes into a client's books until a person looks at it and says yes.</p></div>
-      <div class="card hov rv" style="--d:1"><div class="ibadge"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Client data stays private</h3><p>We tell you exactly where documents go and who can see them. <span class="ph">write your real policy</span></p></div>
+      <div class="card hov rv" style="--d:1"><div class="ibadge"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Client data stays private</h3><p>Files stay on your computer. A page goes to the AI only to be read, for that task — not to train it. The chat and the copies of papers stay on your PC, locked to your Windows account. <a href="privacy.html">Privacy details</a></p></div>
       <div class="card hov rv" style="--d:2"><div class="ibadge"><svg class="ic"><use href="#i-headset"/></svg></div><h3>Bookkeepers on the phone</h3><p>When you call, you talk to people who do this work every day — not a ticket queue.</p></div>
     </div>
     <div class="promise rv">
@@ -474,8 +500,9 @@
         <ol class="tsteps"><li>Download and install (one minute, no admin rights)</li><li>Press <b>Start free trial</b> in the program</li><li>Open QuickBooks in its browser window and give it a stack of bills</li></ol>
       </div>
       <div class="tside">
-        <a class="btn big" id="dl" href="#trial"><svg class="ic"><use href="#i-arrow"/></svg>Download for Windows</a>
-        <small class="muted" id="dlnote">Windows 10 / 11 · about 110 MB</small>
+        <a class="btn big" id="dl" data-dl href="download.html"><svg class="ic"><use href="#i-down"/></svg>Download for Windows</a>
+        <small class="muted" id="dlnote">Windows 10 / 11 · version <span data-site="version">1.2.0</span> · about <span data-site="sizeMB">113</span> MB</small>
+        <a class="trylink" href="download.html">Step-by-step install help</a>
       </div>
     </div>
   </div>
@@ -489,7 +516,7 @@
       <h2 class="rv" style="--d:1">Good questions <em>we hear</em></h2>
     </div>
     <div class="faq">
-      <details class="rv"><summary>Do I need to be good with computers?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No. We set everything up. You open the app, drop in documents and check what it found.</p></div></details>
+      <details class="rv"><summary>Do I need to be good with computers?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No. You tell it what to do in plain words, the way you'd ask a colleague. It explains every step in plain words too — and we'll set it up with you if you like.</p></div></details>
       <details class="rv"><summary>Will it make mistakes in my clients' books?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>It checks that the lines add up and that the bill isn't already there. Then you approve each entry. If something is unclear, it asks instead of guessing.</p></div></details>
       <details class="rv"><summary>Does it work with QuickBooks Desktop?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No — only QuickBooks Online, on a Windows computer.</p></div></details>
       <details class="rv"><summary>Do I need to buy an AI subscription?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No. The AI is included in your plan. You don't need an account with anyone else.</p></div></details>
@@ -497,7 +524,10 @@
       <details class="rv"><summary>What happens when it isn't sure?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>It asks you. Before the first save of each kind of entry it shows you what it will save and waits for your “yes”. You can keep it asking before every save.</p></div></details>
       <details class="rv"><summary>What if my documents look different from everyone else's?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>That's the point — we set it up for your documents, vendors and accounts.</p></div></details>
       <details class="rv"><summary>Can I cancel?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Yes, any time — the plan simply isn't renewed for the next month. No contract, no cancellation fee.</p></div></details>
-      <details class="rv"><summary>How do I pay?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>By card (monthly, through Stripe) or by Interac e-Transfer. Your key arrives by e-mail — usually within the hour on business days.</p></div></details>
+      <details class="rv"><summary>How do I pay?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Press <b>Get</b> on the plan you want, or write to us. Your key arrives by e-mail — usually within the hour on business days — and you type it into the program. Your trial work stays.</p></div></details>
+      <details class="rv"><summary>Does it update itself?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Yes. Once a day it checks for a new version, checks that the file is really ours, and offers to install it. Your settings, rules and memory stay.</p></div></details>
+      <details class="rv"><summary>Which browser does it use?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Its own window of Microsoft Edge, Google Chrome or Waterfox — Edge is already on every Windows PC. Your everyday browser and its tabs are left alone.</p></div></details>
+      <details class="rv"><summary>Does it work on a Mac?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Not yet — Windows 10 and 11 only.</p></div></details>
     </div>
   </div>
 </section>
@@ -509,11 +539,11 @@
       <span class="eyebrow rv">About us</span>
       <h2 class="rv" style="--d:1">A bookkeeping office <em>first</em></h2>
       <p class="lead rv" style="--d:2">Just Relax Bookkeeping keeps the books and does the taxes for local businesses. We built these apps for our own desks, and they worked well enough that we now set them up for other offices.</p>
-      <p class="muted rv" style="--d:3"><span class="ph">a few words about you and your boss, location, years</span></p>
+      <p class="muted rv" style="--d:3">Every feature in Just Relax Assistant started as a job on our own desks: a stack of farm bills, a carbon-copy invoice book, a statement that wouldn't balance at nine at night.</p>
       <div class="facts rv" style="--d:3">
-        <div class="fact"><b>__</b><span>years in bookkeeping</span></div>
-        <div class="fact"><b>__</b><span>businesses served</span></div>
-        <div class="fact"><b>__</b><span>bills a month</span></div>
+        <div class="fact"><b>14</b><span>days free, no card</span></div>
+        <div class="fact"><b>5</b><span>plans, cancel any time</span></div>
+        <div class="fact"><b>0.00</b><span>the difference we aim for</span></div>
       </div>
     </div>
     <div class="land rv tilt" style="--d:1">
@@ -619,7 +649,7 @@
       <p style="max-width:340px;opacity:.85">Bookkeeping automation built by bookkeepers. You approve every entry.</p>
       <p style="max-width:340px;opacity:.7;font-size:.85rem">Works with QuickBooks Online. QuickBooks is a trademark of Intuit Inc.; we are not affiliated with or endorsed by Intuit.</p>
     </div>
-    <div><h4>Site</h4><a href="#how">How it works</a><a href="#what">What we automate</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div><h4>Site</h4><a href="#how">How it works</a><a href="#what">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="download.html">Download</a></div>
     <div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
   </div>
   <div class="wrap fbot">© <span id="yr">2026</span> Just Relax Bookkeeping · Ontario, Canada</div>

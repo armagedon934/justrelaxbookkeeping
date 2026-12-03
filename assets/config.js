@@ -8,18 +8,24 @@ window.SITE = {
   phone: "",                 // e.g. "(519) 555-0142"
   place: "Ontario, Canada",
 
-  // Interac e-Transfer: the e-mail that receives the money
+  // Interac e-Transfer: the e-mail that receives the money.
+  // Empty = the "Get" buttons ask people to write to us (no money goes anywhere).
   interacEmail: "",
 
-  // The free trial: link to the installer (GitHub Releases or any https link)
-  downloadUrl: "",
+  // The program download (GitHub Releases). For a new version change these four
+  // lines: the link and SHA-256 come from SHA256_INSTALLER.bat / the release page.
+  downloadUrl: "https://github.com/armagedon934/just-relax-assistant/releases/download/v1.2.0/JustRelaxAssistant-Setup-1.2.0.exe",
+  releasePage: "https://github.com/armagedon934/just-relax-assistant/releases/tag/v1.2.0",
+  version: "1.2.0",
+  sizeMB: "113",
+  sha256: "75fc833ff034c9138915156b295b10dcfaa1c3fb0f8bfe65a3ce5e139fc4262d",
 
   // The contact form: a Formspree endpoint (free at formspree.io), e.g.
   // "https://formspree.io/f/abcdwxyz". Empty = the form opens the visitor's e-mail.
   formEndpoint: "",
 
   // Card payments: a Stripe Payment Link per plan (monthly subscription),
-  // made in Stripe -> Payment Links -> New. Empty = only Interac is offered.
+  // made in Stripe -> Payment Links -> New. Empty = no card payment shown.
   stripe: {
     bills: "",
     invoices: "",
@@ -28,6 +34,6 @@ window.SITE = {
     everything: ""
   },
 
-  // The product video (YouTube "embed" link or an .mp4 file in assets/)
-  videoUrl: ""
+  // The product video (an .mp4 file in assets/, or a YouTube "embed" link)
+  videoUrl: "assets/demo.mp4"
 };

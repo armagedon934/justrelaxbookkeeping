@@ -23,17 +23,28 @@
   });
 
   // ---------------------------------------------------------------- download (free trial)
-  var dl = $("#dl");
-  if (dl) {
+  $$("[data-dl]").forEach(function (dl) {
     if (C.downloadUrl) { dl.href = C.downloadUrl; dl.setAttribute("download", ""); }
     else {
       dl.addEventListener("click", function (e) {
         e.preventDefault();
-        $("#dlnote").textContent = "The download opens very soon — leave your e-mail below and we'll send it to you.";
-        location.hash = "#contact";
+        var note = $("#dlnote");
+        if (note) note.textContent = "The download opens very soon — leave your e-mail and we'll send it to you.";
+        location.href = "index.html#contact";
       });
     }
-  }
+  });
+  $$("[data-href]").forEach(function (a) {          // links filled from config.js
+    var v = C[a.getAttribute("data-href")];
+    if (v) a.href = v; else a.style.display = "none";
+  });
+  $$("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = C[b.getAttribute("data-copy")] || "";
+      var ok = function () { b.classList.add("copied"); setTimeout(function () { b.classList.remove("copied"); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+    });
+  });
 
   // ---------------------------------------------------------------- buying
   var back = $("#buy"), box = $("#buyBox");
@@ -46,7 +57,7 @@
     b.addEventListener("click", function () {
       var plan = b.getAttribute("data-buy"), name = b.getAttribute("data-name"), price = b.getAttribute("data-price");
       var card = (C.stripe || {})[plan];
-      var mail = C.interacEmail || C.email;
+      var mail = C.interacEmail;              // money only ever to the address set for it
       var withTax = (price * 1.13).toFixed(2);
       var h = '<button class="mx" data-close aria-label="Close">✕</button>' +
         "<h3>" + esc(name) + " — $" + esc(price) + " a month</h3>" +
@@ -61,9 +72,11 @@
           "</b> with the message <b>" + esc(name) + " — your e-mail</b>. We e-mail your key, usually within the hour on business days.</span></div>";
       }
       if (!card && !mail) {
-        h += '<div class="payopt"><b>Almost ready</b><span>Online payment opens very soon. Leave your details in the form below and we will send your key and invoice.</span></div>';
+        h += '<div class="payopt"><b>✉️ Write to us</b><span>Tell us the plan (<b>' + esc(name) + '</b>) and your e-mail' +
+          (C.email ? ' — <a href="mailto:' + esc(C.email) + '?subject=' + encodeURIComponent("Just Relax Assistant - " + name + " plan") + '">' + esc(C.email) + "</a>" : "") +
+          ' or the form at the bottom of this page. We send your key and an invoice, usually the same business day.</span></div>';
       }
-      h += '</div><p class="muted small">Not sure yet? <a href="#trial" data-close>Try it free for 14 days</a> first.</p>';
+      h += '</div><p class="muted small">Not sure yet? <a href="download.html">Try it free for 14 days</a> first.</p>';
       open(h);
     });
   });
@@ -109,7 +122,7 @@
     play.addEventListener("click", function () {
       var u = C.videoUrl;
       vbody.innerHTML = /\.mp4($|\?)/.test(u)
-        ? '<video src="' + esc(u) + '" controls autoplay playsinline style="width:100%;height:100%;object-fit:cover"></video>'
+        ? '<video src="' + esc(u) + '" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>'
         : '<iframe src="' + esc(u) + (u.indexOf("?") < 0 ? "?" : "&") + 'autoplay=1" allow="autoplay; encrypted-media" allowfullscreen style="width:100%;height:100%;border:0"></iframe>';
     });
     var cap = $(".vcap .ph", vbody);
