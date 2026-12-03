@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="jrb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Relax Bookkeeping — Automation for bookkeepers</title>
+<meta name="description" content="Bookkeeping automation built by bookkeepers. Paper bills, handwritten invoices and statements into QuickBooks Online — you approve every entry.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SbHcTVfeq/vE8zG6NVYbM5YozY0qFm6HwKO4K5hDVQk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Lora:wght@400;600&family=Merriweather:wght@400;700&family=Montserrat:wght@600;700;800&family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  /* apply the saved look before the page paints (no flash); only simple known words are accepted */
+  (function(){var r=document.documentElement;r.classList.add('js');
+    var keys=['theme','font','size','corners','depth','buttons','bg','hero','width','motion','cursor'];
+    try{var s=JSON.parse(localStorage.getItem('jrb-design2')||'null');
+      if(s&&typeof s==='object'){keys.forEach(function(k){var v=s[k];if(typeof v==='string'&&/^[a-z]{2,12}$/.test(v))r.setAttribute('data-'+k,v);});}}catch(e){}})();
+</script>
+</head>
+<body>
+
+<!-- icon set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.2 0 10.5-3.3 11-12-4 0-9.5.5-11.5 4.5C7 13.5 8 16 9 18z"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 24 24"><path d="M9 3h7l4 4v11a2 2 0 01-2 2H9a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M4 7v12a2 2 0 002 2h9"/><path d="M11 13l2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0112 7.4a4.2 4.2 0 017.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 001 1h4"/><path d="M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M7 20h10M12 4v16M5 8h14"/><path d="M5 8l-3 6a3 3 0 006 0L5 8zM19 8l-3 6a3 3 0 006 0l-3-6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5a4.5 4.5 0 007 0"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></symbol>
+  <symbol id="i-barn" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11M3 21h18M8 21v-7h8v7M8 14l8 7M16 14l-8 7M10 9.5h4"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-11a6 6 0 0112 0c0 5.7-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 00-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+</svg>
+
+<!-- soft background (changes with the design panel) -->
+<div class="deco" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="pattern"></div>
+  <div class="cglow" id="cglow"></div>
+</div>
+
+<header id="hdr">
+  <div class="sprog" id="sprog" aria-hidden="true"></div>
+  <div class="wrap nav" id="nav">
+    <a class="logo" href="#top" aria-label="Just Relax Bookkeeping"><img class="logo-img" src="assets/logo-mark.png" alt=""><span class="lw"><b>JUST RELAX</b><small>BOOKKEEPING</small></span></a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#what">What we automate</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#about">About us</a>
+    </nav>
+    <a class="btn" href="#trial">Try it free</a>
+    <button class="burger" aria-label="Menu" id="burger"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow rv"><span class="dot"></span>Built by bookkeepers, for bookkeepers</span>
+      <h1 class="rv" style="--d:1">Stop typing bills into QuickBooks <span class="u">by hand<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C40 4 80 4 120 10 S180 16 197 6"/></svg></span></h1>
+      <p class="lead rv" style="--d:2">We set up automation around the way your office already works. Paper bills, handwritten invoices and statements of every kind go into QuickBooks Online — and you check every entry before it's saved.</p>
+      <div class="actions rv" style="--d:3">
+        <a class="btn" href="#trial">Try it free for 14 days <svg class="ic go"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#demo"><span class="play"><svg class="ic fill"><use href="#i-play"/></svg></span>Watch the 2-min demo</a>
+      </div>
+      <div class="checks rv" style="--d:4">
+        <span><svg class="ic"><use href="#i-check"/></svg>QuickBooks Online</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>AI included</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>No long contracts</span>
+      </div>
+    </div>
+
+    <div class="hero-visual rv" style="--d:2" aria-label="A paper bill is read and checked, then saved to QuickBooks">
+      <div class="stage tilt">
+        <div class="hv-blob"></div>
+        <div class="hv-ring"></div>
+
+        <div class="fchip fc1">
+          <svg class="ic"><use href="#i-receipt"/></svg>
+          <div><b>Bill 14 of 38</b><div class="progress"><span></span></div></div>
+        </div>
+
+        <div class="paper">
+          <div class="tape"></div>
+          <div class="scan"></div>
+          <div class="p-head"><span class="mk" style="--i:0">Co-op Feed Ltd.</span></div>
+          <div class="p-sub">Invoice # <span class="mk" style="--i:1">48213</span> · Oct 14</div>
+          <div class="p-row"><span>Layer feed ×20</span><span>640.00</span></div>
+          <div class="p-row"><span>Mineral mix ×4</span><span>128.00</span></div>
+          <div class="p-row"><span>Delivery</span><span>35.00</span></div>
+          <div class="p-row"><span>HST 13%</span><span class="mk" style="--i:2">104.39</span></div>
+          <div class="p-total"><span>Total</span><span class="mk" style="--i:3">907.39</span></div>
+        </div>
+
+        <div class="appcard">
+          <div class="ac-top">
+            <div class="av">GA</div>
+            <div><div class="ac-name">Green Acres Farm</div><div class="ac-sub">New bill · read from scan</div></div>
+            <span class="pill">Bill</span>
+          </div>
+          <div class="ac-body">
+            <div class="fld"><span class="lb">Vendor</span><span class="vl">Co-op Feed Ltd.</span><span class="chk" style="--i:0"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="fld"><span class="lb">Bill no.</span><span class="vl">48213</span><span class="chk" style="--i:1"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="fld"><span class="lb">Account</span><span class="vl">Feed <small>from client card</small></span><span class="chk" style="--i:2"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="fld"><span class="lb">HST</span><span class="vl">104.39</span><span class="chk" style="--i:3"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="fld"><span class="lb">Total</span><span class="vl">$907.39</span><span class="chk" style="--i:4"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="sum"><svg class="ic"><use href="#i-smile"/></svg><span>Lines add up to the total.<br>This bill isn't in QuickBooks yet.</span></div>
+            <div class="ac-btn">Looks right — save <svg class="ic"><use href="#i-arrow"/></svg></div>
+          </div>
+        </div>
+
+        <div class="fchip fc2"><svg class="ic"><use href="#i-spark"/></svg><div><b>Handwriting read</b>you only check it</div></div>
+
+        <div class="toast"><i><svg class="ic"><use href="#i-check"/></svg></i><div>Saved to QuickBooks<small>Bill 48213 · $907.39</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="Highlights">
+  <div class="track">
+    <span><svg class="ic"><use href="#i-check"/></svg>Works with <b>QuickBooks Online</b></span>
+    <span><svg class="ic"><use href="#i-file"/></svg>Reads <b>PDFs, scans and photos</b></span>
+    <span><svg class="ic"><use href="#i-hand"/></svg>Handles <b>handwritten</b> invoices</span>
+    <span><svg class="ic"><use href="#i-scale"/></svg>Reconciles <b>any statement</b></span>
+    <span><svg class="ic"><use href="#i-leaf"/></svg>Canadian <b>HST / GST</b></span>
+    <span><svg class="ic"><use href="#i-eye"/></svg><b>You approve</b> every entry</span>
+    <span><svg class="ic"><use href="#i-sliders"/></svg>Set up for <b>your office</b></span>
+    <span><svg class="ic"><use href="#i-check"/></svg>Works with <b>QuickBooks Online</b></span>
+    <span><svg class="ic"><use href="#i-file"/></svg>Reads <b>PDFs, scans and photos</b></span>
+    <span><svg class="ic"><use href="#i-hand"/></svg>Handles <b>handwritten</b> invoices</span>
+    <span><svg class="ic"><use href="#i-scale"/></svg>Reconciles <b>any statement</b></span>
+    <span><svg class="ic"><use href="#i-leaf"/></svg>Canadian <b>HST / GST</b></span>
+    <span><svg class="ic"><use href="#i-eye"/></svg><b>You approve</b> every entry</span>
+    <span><svg class="ic"><use href="#i-sliders"/></svg>Set up for <b>your office</b></span>
+  </div>
+</div>
+
+<!-- ============ WHO IT'S FOR ============ -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="aud">
+      <div class="card hov rv"><div class="ibadge"><svg class="ic"><use href="#i-office"/></svg></div><div><h3>Bookkeeping offices</h3><p>Small firms keeping the books for many clients.</p></div></div>
+      <div class="card hov rv" style="--d:1"><div class="ibadge"><svg class="ic"><use href="#i-barn"/></svg></div><div><h3>Farms and family businesses</h3><p>Lots of paper, little time, books done right.</p></div></div>
+      <div class="card hov rv" style="--d:2"><div class="ibadge"><svg class="ic"><use href="#i-tools"/></svg></div><div><h3>Contractors and trades</h3><p>Supplier bills and job invoices piling up.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEMS ============ -->
+<section class="prob">
+  <div class="wrap">
+    <div class="center head">
+      <span class="eyebrow rv">Sound familiar?</span>
+      <h2 class="rv" style="--d:1">The manual data entry that <em>eats up your week</em></h2>
+      <p class="lead rv" style="--d:2">We run a bookkeeping office ourselves. These are the jobs that used to keep us late — so we automated them.</p>
+    </div>
+    <div class="grid g3">
+
+      <div class="card hov rv">
+        <div class="ill-box">
+          <svg class="ill" viewBox="0 0 280 150" aria-hidden="true">
+            <g transform="rotate(-9 130 80)"><rect x="64" y="32" width="124" height="98" rx="7" class="f-paper s-line" stroke-width="1.5"/></g>
+            <g transform="rotate(6 130 80)"><rect x="70" y="28" width="124" height="98" rx="7" class="f-paper s-line" stroke-width="1.5"/></g>
+            <g class="bobble">
+              <rect x="66" y="22" width="124" height="98" rx="7" class="f-paper s-line" stroke-width="1.5"/>
+              <rect x="80" y="36" width="54" height="8" rx="4" class="f-brand" opacity=".7"/>
+              <rect x="80" y="54" width="94" height="5" rx="2.5" class="f-line"/>
+              <rect x="80" y="66" width="80" height="5" rx="2.5" class="f-line"/>
+              <rect x="80" y="78" width="88" height="5" rx="2.5" class="f-line"/>
+              <rect x="128" y="98" width="48" height="10" rx="5" class="f-accent"/>
+            </g>
+            <g transform="translate(222 46)">
+              <circle r="26" class="f-card s-brand" stroke-width="3"/>
+              <circle r="2.5" class="f-brand"/>
+              <g class="handspin"><circle r="15" fill="transparent"/><path d="M0 0V-14" class="s-brand" stroke-width="3" stroke-linecap="round"/></g>
+              <path d="M0 0L8 5" class="s-brand" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <text x="200" y="110" class="t-hand f-muted" font-size="20">+ 9 hours</text>
+          </svg>
+        </div>
+        <h3>Piles of paper bills</h3>
+        <p>Hours of typing every month — and twice as many at tax time.</p>
+      </div>
+
+      <div class="card hov rv" style="--d:1">
+        <div class="ill-box">
+          <svg class="ill" viewBox="0 0 280 150" aria-hidden="true">
+            <rect x="46" y="16" width="150" height="122" rx="7" class="f-paper s-line" stroke-width="1.5"/>
+            <rect x="60" y="62" width="104" height="18" rx="4" class="f-acs"/>
+            <text x="60" y="44" class="t-hand f-text" font-size="22">J. Marten</text>
+            <text x="60" y="76" class="t-hand f-text" font-size="20">3 bags feed  96.oo</text>
+            <text x="60" y="104" class="t-hand f-text" font-size="20">salt block  1?.50</text>
+            <path d="M60 122 q20 -8 40 0 t40 0" class="s-muted" stroke-width="2" fill="none"/>
+            <g class="glass">
+              <circle cx="206" cy="80" r="24" class="f-card s-brand" stroke-width="4" fill-opacity=".55"/>
+              <path d="M223 97l20 20" class="s-brand" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(226 30)"><circle r="17" class="f-accent"/><text y="7" text-anchor="middle" class="t-body" font-size="20" fill="#fff">?</text></g>
+          </svg>
+        </div>
+        <h3>Handwritten invoices</h3>
+        <p>Hard to read, easy to mistype, painful to double-check.</p>
+      </div>
+
+      <div class="card hov rv" style="--d:2">
+        <div class="ill-box">
+          <svg class="ill" viewBox="0 0 280 150" aria-hidden="true">
+            <rect x="24" y="16" width="160" height="122" rx="7" class="f-card s-line" stroke-width="1.5"/>
+            <rect x="24" y="16" width="160" height="22" rx="7" class="f-soft"/>
+            <g class="f-line">
+              <rect x="36" y="50" width="70" height="6" rx="3"/><rect x="140" y="50" width="32" height="6" rx="3"/>
+              <rect x="36" y="68" width="60" height="6" rx="3"/><rect x="140" y="68" width="32" height="6" rx="3"/>
+              <rect x="36" y="104" width="66" height="6" rx="3"/><rect x="140" y="104" width="32" height="6" rx="3"/>
+              <rect x="36" y="122" width="54" height="6" rx="3"/><rect x="140" y="122" width="32" height="6" rx="3"/>
+            </g>
+            <rect x="30" y="80" width="148" height="18" rx="5" class="f-acs"/>
+            <rect x="36" y="86" width="64" height="6" rx="3" class="f-accent"/><rect x="140" y="86" width="32" height="6" rx="3" class="f-accent"/>
+            <g transform="translate(232 70) rotate(-12)">
+              <path d="M0 -40V40M-30 -26H30" class="s-brand" stroke-width="4" stroke-linecap="round"/>
+              <path d="M-30 -26l-12 24a12 12 0 0024 0z" class="f-soft s-brand" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M30 -26l-12 24a12 12 0 0024 0z" class="f-soft s-brand" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(200 130)"><rect x="-6" y="-14" width="78" height="22" rx="11" class="f-accent"/><text x="33" y="2" text-anchor="middle" class="t-body" font-size="11" fill="#fff">off by 12.40</text></g>
+          </svg>
+        </div>
+        <h3>Reconciliations that won't balance</h3>
+        <p>An hour spent hunting one wrong number on a statement.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="center head">
+      <span class="eyebrow rv">How it works</span>
+      <h2 class="rv" style="--d:1">Made around <em>your office</em>, not the other way round</h2>
+      <p class="lead rv" style="--d:2">Every office is different, so we set the app up for your office.</p>
+    </div>
+    <div class="steps rv" id="steps">
+      <div class="step" style="--si:0"><div class="sbub"><svg class="ic"><use href="#i-headset"/></svg><b>1</b></div><h3>Free 20-min call</h3><p>Tell us what takes the most time.</p></div>
+      <div class="step" style="--si:1"><div class="sbub"><svg class="ic"><use href="#i-eye"/></svg><b>2</b></div><h3>We watch how you work</h3><p>A short screen share with a few real documents.</p></div>
+      <div class="step" style="--si:2"><div class="sbub"><svg class="ic"><use href="#i-sliders"/></svg><b>3</b></div><h3>We set it up</h3><p>Your vendors, accounts, taxes and rules.</p></div>
+      <div class="step" style="--si:3"><div class="sbub"><svg class="ic"><use href="#i-docs"/></svg><b>4</b></div><h3>Test on your papers</h3><p>Side by side with you until you trust it.</p></div>
+      <div class="step" style="--si:4"><div class="sbub"><svg class="ic"><use href="#i-heart"/></svg><b>5</b></div><h3>Use it, we support it</h3><p>Updates, and a real bookkeeper on the phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT ============ -->
+<section id="what">
+  <div class="wrap">
+    <div class="center head">
+      <span class="eyebrow rv">What we automate</span>
+      <h2 class="rv" style="--d:1">The jobs bookkeepers <em>do every day</em></h2>
+      <p class="lead rv" style="--d:2">We can automate the entries you'd otherwise have to type into QuickBooks by hand.</p>
+    </div>
+    <div class="bento">
+
+      <div class="card b-wide hov rv">
+        <h3><svg class="ic"><use href="#i-receipt"/></svg>Bills from PDFs and scans</h3>
+        <p>We can automate data entry from PDFs into QuickBooks, making the process faster, easier and more accurate. No more manual typing or unnecessary mistakes — just double-check the entries and hit Save.</p>
+        <div class="mini flow">
+          <div class="thumbs"><i></i><i></i><i></i></div>
+          <div class="arrows"><i></i><i></i><i></i></div>
+          <div class="rows">
+            <div class="mrow" style="--i:0"><span>Co-op Feed Ltd.</span><em>Feed</em><b>907.39</b><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="mrow" style="--i:1"><span>Esso Station 112</span><em>Fuel</em><b>214.60</b><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></div>
+            <div class="mrow" style="--i:2"><span>Dr. Miller Vet</span><em>Veterinary</em><b>385.00</b><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card b-2 hov rv" style="--d:1">
+        <h3><svg class="ic"><use href="#i-hand"/></svg>Invoices and credits</h3>
+        <p>Even handwritten ones. Anything unclear is flagged, never guessed.</p>
+        <div class="mini">
+          <div class="handnote"><div class="bar"></div>Cedar Creek — J. Marten<br>3 bags feed &nbsp;96.00<br>salt block &nbsp;12.50</div>
+          <div class="tags"><span class="tag">Customer found</span><span class="tag warn">Check: 12.50?</span></div>
+        </div>
+      </div>
+
+      <div class="card b-3 hov rv">
+        <h3><svg class="ic"><use href="#i-scale"/></svg>Statement reconciliation</h3>
+        <p>We can also automate the reconciliation process for all types of statements, reducing manual work, minimizing errors, and saving even more time.</p>
+        <div class="mini rec">
+          <div class="rrow"><em>Feb 03</em><span>Co-op Feed</span><b>907.39</b><span class="box" style="--i:0">✓</span></div>
+          <div class="rrow"><em>Feb 05</em><span>Esso Station</span><b>214.60</b><span class="box" style="--i:1">✓</span></div>
+          <div class="rrow"><em>Feb 09</em><span>Hydro One</span><b>148.20</b><span class="box" style="--i:2">✓</span></div>
+          <div class="diff"><span>Difference</span><span><span class="dnum" data-from="12.40">0.00</span> ✓</span></div>
+        </div>
+      </div>
+
+      <div class="card b-3 hov rv" style="--d:1">
+        <h3><svg class="ic"><use href="#i-file"/></svg>PDF statements</h3>
+        <p>A supplier sends a statement as a PDF. The app pulls out every invoice number, then checks them one by one in QuickBooks — and shows what's already there and what's missing.</p>
+        <div class="mini pdfflow">
+          <div class="pdfdoc">
+            <span class="pdftag">PDF</span><span class="pd-h"></span>
+            <div class="pd-r" style="--i:0"><i></i><b>#48213</b></div>
+            <div class="pd-r" style="--i:1"><i></i><b>#48290</b></div>
+            <div class="pd-r" style="--i:2"><i></i><b>#48302</b></div>
+            <div class="pd-r" style="--i:3"><i></i><b>#48317</b></div>
+            <div class="pdscan"></div>
+          </div>
+          <div class="arrows"><i></i><i></i><i></i></div>
+          <div class="look">
+            <div class="lrow" style="--i:3"><span>#48213</span><span class="tag">Found</span></div>
+            <div class="lrow" style="--i:4"><span>#48290</span><span class="tag">Found</span></div>
+            <div class="lrow" style="--i:5"><span>#48302</span><span class="tag warn">Missing</span></div>
+            <div class="lrow" style="--i:6"><span>#48317</span><span class="tag">Found</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card b-full hov rv">
+        <h3><svg class="ic"><use href="#i-search"/></svg>Batch Entry Matching</h3>
+        <p>Automatically match hundreds of entries from Excel against QuickBooks, identifying what's found, what's missing, and what needs your attention.</p>
+        <div class="mini">
+          <div class="xl"><i>X</i>invoices_october.xlsx · column B</div>
+          <div class="look">
+            <div class="lrow" style="--i:0"><span>#10234</span><span class="tag">Found</span></div>
+            <div class="lrow" style="--i:1"><span>#10235</span><span class="tag">Found</span></div>
+            <div class="lrow" style="--i:2"><span>#10236</span><span class="tag warn">Not found</span></div>
+            <div class="lrow" style="--i:3"><span>#10237</span><span class="tag check">Check amount</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS / DEMO ============ -->
+<section class="alt" id="demo">
+  <div class="wrap">
+    <div class="center head">
+      <span class="eyebrow rv">In our own office</span>
+      <h2 class="rv" style="--d:1">Real time saved on <em>real work</em></h2>
+      <p class="lead rv" style="--d:2">These are real results from our own bookkeeping office, showing how much time we've saved by automating our daily work.</p>
+    </div>
+    <div class="res">
+      <div class="card rv" id="bars">
+        <div class="muted"><span data-count="200">200</span> bills in a day</div>
+        <div class="stat"><span class="num" data-count="10">10</span><span class="muted">hours by hand</span></div>
+        <div class="stat" style="margin-top:6px"><span class="num good" data-count="2">2</span><span class="muted">hours with automation</span></div>
+        <div class="bars">
+          <div class="bar"><label><span>By hand</span><span>10 h</span></label><div class="track2"><span style="--w:100%"></span></div></div>
+          <div class="bar"><label><span>With automation</span><span>2 h</span></label><div class="track2"><span class="good" style="--w:20%"></span></div></div>
+        </div>
+        <p class="muted" style="margin:14px 0 0;font-size:.95rem">That's a working day saved every month for each person entering data.</p>
+      </div>
+      <div class="video rv" style="--d:1">
+        <div class="vbar"><i></i><i></i><i></i>&nbsp; demo · 2 min</div>
+        <div class="vbody">
+          <button class="bigplay" aria-label="Play demo"><svg class="ic fill"><use href="#i-play"/></svg></button>
+          <div class="vcap">A stack of bills goes into QuickBooks <span class="ph">video here</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why">
+  <div class="wrap">
+    <div class="center head">
+      <span class="eyebrow rv">Why us</span>
+      <h2 class="rv" style="--d:1">Your books stay <em>in your hands</em></h2>
+    </div>
+    <div class="grid g3">
+      <div class="card hov rv"><div class="ibadge"><svg class="ic"><use href="#i-eye"/></svg></div><h3>You approve every entry</h3><p>Nothing goes into a client's books until a person looks at it and says yes.</p></div>
+      <div class="card hov rv" style="--d:1"><div class="ibadge"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Client data stays private</h3><p>We tell you exactly where documents go and who can see them. <span class="ph">write your real policy</span></p></div>
+      <div class="card hov rv" style="--d:2"><div class="ibadge"><svg class="ic"><use href="#i-headset"/></svg></div><h3>Bookkeepers on the phone</h3><p>When you call, you talk to people who do this work every day — not a ticket queue.</p></div>
+    </div>
+    <div class="promise rv">
+      <svg class="ic"><use href="#i-leaf"/></svg>
+      <p><b>Just relax.</b>We built these apps for our own desks first. If something isn't right, we fix it — that's the whole point.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="alt price" id="pricing">
+  <div class="wrap">
+    <div class="center head">
+      <span class="eyebrow rv">Pricing</span>
+      <h2 class="rv" style="--d:1">Pay only for <em>the work you need</em></h2>
+      <p class="lead rv" style="--d:2">Pick the job that takes your time. The AI is included — nothing else to buy, no setup fee, no contract.</p>
+    </div>
+    <div class="grid g5" style="align-items:stretch">
+      <div class="card hov rv" style="--d:0">
+        <div class="plan-top"><span class="plan-ic"><svg class="ic"><use href="#i-receipt"/></svg></span><h3 class="plan-name">Bills</h3><p class="plan-desc">Supplier bills, receipts, petty cash and workers' slips.</p>
+        <div class="amount">$99 <small>/ month</small></div><div class="setup">CAD + HST · cancel any time</div></div>
+        <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Up to <b>200 documents</b> a month</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Supplier credits applied</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>PDF tools</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>QuickBooks questions answered</span></li></ul>
+        <button class="btn ghost" data-buy="bills" data-price="99" data-name="Bills">Get Bills <svg class="ic go"><use href="#i-arrow"/></svg></button>
+        <a class="trylink" href="#trial">or try it free for 14 days</a>
+      </div>
+
+      <div class="card hov rv" style="--d:1">
+        <div class="plan-top"><span class="plan-ic"><svg class="ic"><use href="#i-hand"/></svg></span><h3 class="plan-name">Invoices</h3><p class="plan-desc">Customer invoices — even handwritten ones.</p>
+        <div class="amount">$99 <small>/ month</small></div><div class="setup">CAD + HST · cancel any time</div></div>
+        <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Up to <b>200 invoices</b> a month</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Finds the right customer</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Checks numbers from Excel</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>PDF tools</span></li></ul>
+        <button class="btn ghost" data-buy="invoices" data-price="99" data-name="Invoices">Get Invoices <svg class="ic go"><use href="#i-arrow"/></svg></button>
+        <a class="trylink" href="#trial">or try it free for 14 days</a>
+      </div>
+
+      <div class="card hov rv" style="--d:2">
+        <div class="plan-top"><span class="plan-ic"><svg class="ic"><use href="#i-scale"/></svg></span><h3 class="plan-name">Reconcile</h3><p class="plan-desc">Bank and credit card statements, page by page.</p>
+        <div class="amount">$79 <small>/ month</small></div><div class="setup">CAD + HST · cancel any time</div></div>
+        <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Up to <b>8 statements</b> a month</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Tells you why it doesn't balance</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>PDF tools</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>QuickBooks questions answered</span></li></ul>
+        <button class="btn ghost" data-buy="reconcile" data-price="79" data-name="Reconcile">Get Reconcile <svg class="ic go"><use href="#i-arrow"/></svg></button>
+        <a class="trylink" href="#trial">or try it free for 14 days</a>
+      </div>
+
+      <div class="card hov rv feat" style="--d:3">
+        <span class="badge"><svg class="ic"><use href="#i-spark"/></svg>Most offices</span><div class="plan-top"><span class="plan-ic"><svg class="ic"><use href="#i-office"/></svg></span><h3 class="plan-name">Office</h3><p class="plan-desc">Bills, invoices and reconciliation together.</p>
+        <div class="amount">$249 <small>/ month</small></div><div class="setup">CAD + HST · cancel any time</div></div>
+        <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Up to <b>600 documents</b> + <b>15 statements</b></span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Supplier credits, number lookup</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Everything in Bills, Invoices, Reconcile</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Phone support</span></li></ul>
+        <button class="btn" data-buy="office" data-price="249" data-name="Office">Get Office <svg class="ic go"><use href="#i-arrow"/></svg></button>
+        <a class="trylink" href="#trial">or try it free for 14 days</a>
+      </div>
+
+      <div class="card hov rv" style="--d:4">
+        <div class="plan-top"><span class="plan-ic"><svg class="ic"><use href="#i-spark"/></svg></span><h3 class="plan-name">Everything</h3><p class="plan-desc">For busy offices with many clients.</p>
+        <div class="amount">$449 <small>/ month</small></div><div class="setup">CAD + HST · cancel any time</div></div>
+        <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Up to <b>1,500 documents</b> + <b>40 statements</b></span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Monthly and quarterly Excel books</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>We set up your office's rules with you</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Priority support</span></li></ul>
+        <button class="btn ghost" data-buy="everything" data-price="449" data-name="Everything">Get Everything <svg class="ic go"><use href="#i-arrow"/></svg></button>
+        <a class="trylink" href="#trial">or try it free for 14 days</a>
+      </div>
+
+    </div>
+    <p class="center muted rv" style="margin-top:26px;font-size:.95rem">More than your plan this month? $0.40 a document, $5 a statement — or move up a plan any time. Prices in Canadian dollars.</p>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="wrap">
+    <div class="card trialbox rv">
+      <div>
+        <span class="eyebrow">Free for 14 days</span>
+        <h2>Try it on <em>your own work</em></h2>
+        <p class="lead">Download, open, press <b>Start free trial</b> and type your e-mail. No card. Works with QuickBooks Online on Windows 10 and 11.</p>
+        <ol class="tsteps"><li>Download and install (one minute, no admin rights)</li><li>Press <b>Start free trial</b> in the program</li><li>Open QuickBooks in its browser window and give it a stack of bills</li></ol>
+      </div>
+      <div class="tside">
+        <a class="btn big" id="dl" href="#trial"><svg class="ic"><use href="#i-arrow"/></svg>Download for Windows</a>
+        <small class="muted" id="dlnote">Windows 10 / 11 · about 110 MB</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center head">
+      <span class="eyebrow rv">Questions</span>
+      <h2 class="rv" style="--d:1">Good questions <em>we hear</em></h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Do I need to be good with computers?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No. We set everything up. You open the app, drop in documents and check what it found.</p></div></details>
+      <details class="rv"><summary>Will it make mistakes in my clients' books?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>It checks that the lines add up and that the bill isn't already there. Then you approve each entry. If something is unclear, it asks instead of guessing.</p></div></details>
+      <details class="rv"><summary>Does it work with QuickBooks Desktop?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No — only QuickBooks Online, on a Windows computer.</p></div></details>
+      <details class="rv"><summary>Do I need to buy an AI subscription?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No. The AI is included in your plan. You don't need an account with anyone else.</p></div></details>
+      <details class="rv"><summary>Where do my clients' documents go?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Your files stay on your computer. To read a document, the program sends it to the AI (Anthropic's Claude) for that task only — under business terms, not used to train it. The conversation is stored encrypted on your computer. You sign in to QuickBooks yourself; the program never sees your password.</p></div></details>
+      <details class="rv"><summary>What happens when it isn't sure?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>It asks you. Before the first save of each kind of entry it shows you what it will save and waits for your “yes”. You can keep it asking before every save.</p></div></details>
+      <details class="rv"><summary>What if my documents look different from everyone else's?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>That's the point — we set it up for your documents, vendors and accounts.</p></div></details>
+      <details class="rv"><summary>Can I cancel?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Yes, any time — the plan simply isn't renewed for the next month. No contract, no cancellation fee.</p></div></details>
+      <details class="rv"><summary>How do I pay?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>By card (monthly, through Stripe) or by Interac e-Transfer. Your key arrives by e-mail — usually within the hour on business days.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="alt" id="about">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow rv">About us</span>
+      <h2 class="rv" style="--d:1">A bookkeeping office <em>first</em></h2>
+      <p class="lead rv" style="--d:2">Just Relax Bookkeeping keeps the books and does the taxes for local businesses. We built these apps for our own desks, and they worked well enough that we now set them up for other offices.</p>
+      <p class="muted rv" style="--d:3"><span class="ph">a few words about you and your boss, location, years</span></p>
+      <div class="facts rv" style="--d:3">
+        <div class="fact"><b>__</b><span>years in bookkeeping</span></div>
+        <div class="fact"><b>__</b><span>businesses served</span></div>
+        <div class="fact"><b>__</b><span>bills a month</span></div>
+      </div>
+    </div>
+    <div class="land rv tilt" style="--d:1">
+      <svg class="ill" viewBox="0 0 560 380" aria-label="Fields, a barn and our office">
+        <rect width="560" height="380" class="f-softer"/>
+        <circle cx="440" cy="96" r="62" class="f-acs"/>
+        <circle cx="440" cy="96" r="38" class="f-accent" opacity=".9"/>
+        <g class="cloud f-card" opacity=".95"><ellipse cx="118" cy="92" rx="44" ry="13"/><circle cx="104" cy="84" r="15"/><circle cx="128" cy="78" r="19"/></g>
+        <g class="cloud c2 f-card" opacity=".85"><ellipse cx="318" cy="58" rx="34" ry="10"/><circle cx="308" cy="52" r="11"/><circle cx="326" cy="47" r="14"/></g>
+        <path d="M228 120 l7 -5 7 5 M250 104 l6 -4 6 4" class="s-text" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>
+        <path d="M0 232 C90 172 190 202 280 187 S460 152 560 192 V380 H0z" class="f-brand" opacity=".2"/>
+        <path d="M0 262 C110 217 220 252 330 230 S480 212 560 238 V380 H0z" class="f-brand" opacity=".38"/>
+        <g transform="translate(112 178)">
+          <path d="M0 30 L38 0 L76 30 V76 H0z" class="f-accent"/>
+          <path d="M-7 33 L38 -5 L83 33" class="s-text" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/>
+          <rect x="31" y="14" width="14" height="11" class="f-card"/>
+          <rect x="24" y="42" width="28" height="34" class="f-card" opacity=".95"/>
+          <path d="M24 42l28 34M52 42L24 76" class="s-accent" stroke-width="3"/>
+        </g>
+        <g transform="translate(200 164)">
+          <rect x="0" y="18" width="28" height="90" class="f-card"/>
+          <path d="M0 18a14 14 0 0 1 28 0z" class="f-brand" opacity=".75"/>
+          <path d="M0 40h28M0 62h28M0 84h28" class="s-line" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(372 196)">
+          <rect x="0" y="26" width="84" height="58" class="f-card"/>
+          <path d="M-7 29 L42 -4 L91 29z" class="f-brand" opacity=".85"/>
+          <rect x="10" y="40" width="18" height="15" rx="2" class="f-acs"/>
+          <rect x="56" y="40" width="18" height="15" rx="2" class="f-acs"/>
+          <rect x="34" y="56" width="16" height="28" rx="2" class="f-soft"/>
+          <rect x="24" y="8" width="36" height="12" rx="3" class="f-card"/>
+          <text x="42" y="17.5" text-anchor="middle" class="t-body f-brand" font-size="9">JRB</text>
+        </g>
+        <g class="f-brand"><circle cx="306" cy="226" r="20" opacity=".8"/><circle cx="326" cy="236" r="14" opacity=".95"/><circle cx="486" cy="240" r="17" opacity=".85"/></g>
+        <path d="M0 300 C120 262 260 292 380 276 S520 262 560 272 V380 H0z" class="f-brand" opacity=".72"/>
+        <g class="s-card" stroke-width="2.5" fill="none" opacity=".28">
+          <path d="M0 330 C140 300 300 322 560 298"/><path d="M0 352 C150 324 310 346 560 322"/><path d="M0 374 C160 348 320 370 560 346"/>
+        </g>
+        <g class="s-card" stroke-width="3" opacity=".55" stroke-linecap="round">
+          <path d="M28 318v-22M58 312v-22M88 307v-22M118 303v-22M148 300v-22"/>
+          <path d="M24 302L152 284M24 312L152 294"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow rv">Free 20-minute review</span>
+      <h2 class="rv" style="--d:1">Tell us what <em>takes too long</em></h2>
+      <p class="lead rv" style="--d:2">We'll look at how you work and tell you honestly whether automation will save you time — even if the answer is no.</p>
+      <div class="rv" style="--d:3">
+        <div class="cline" data-site-row="phone"><i><svg class="ic"><use href="#i-phone"/></svg></i><span data-site="phone"></span></div>
+        <div class="cline" data-site-row="email"><i><svg class="ic"><use href="#i-mail"/></svg></i><span data-site="email"></span></div>
+        <div class="cline"><i><svg class="ic"><use href="#i-pin"/></svg></i><span data-site="place">Ontario, Canada</span></div>
+      </div>
+      <svg class="mug rv" style="--d:4" viewBox="0 0 220 190" aria-hidden="true">
+        <ellipse cx="104" cy="172" rx="86" ry="12" class="f-soft"/>
+        <path class="steam s-muted" style="--i:0" d="M74 54c-8-10 8-16 0-28" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path class="steam s-muted" style="--i:1" d="M102 50c-8-10 8-16 0-28" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path class="steam s-muted" style="--i:2" d="M130 54c-8-10 8-16 0-28" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path d="M152 92h10a22 22 0 010 44h-12" class="s-brand" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M44 72h120v62a32 32 0 01-32 32H76a32 32 0 01-32-32z" class="f-brand"/>
+        <ellipse cx="104" cy="72" rx="60" ry="9" class="f-acs"/>
+        <g transform="translate(88 104) scale(1.35)" class="s-card" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.2 0 10.5-3.3 11-12-4 0-9.5.5-11.5 4.5C7 13.5 8 16 9 18z"/></g>
+      </svg>
+    </div>
+    <form class="card rv" style="--d:1" id="form">
+      <div class="two">
+        <label>Your name<input name="name" required placeholder="Jane Martin" autocomplete="name"></label>
+        <label>Office or business<input name="office" placeholder="Martin Bookkeeping"></label>
+      </div>
+      <label>Email or phone<input name="contact" required placeholder="jane@martinbooks.ca"></label>
+      <div>
+        <div style="font-size:.9rem;font-weight:600;margin-bottom:8px">What takes the most time?</div>
+        <div class="chips">
+          <input type="radio" name="job" value="Entering bills" id="j1" checked><label for="j1">Entering bills</label>
+          <input type="radio" name="job" value="Invoices" id="j2"><label for="j2">Invoices</label>
+          <input type="radio" name="job" value="Statement reconciliation" id="j3"><label for="j3">Statement reconciliation</label>
+          <input type="radio" name="job" value="Something else" id="j4"><label for="j4">Something else</label>
+        </div>
+      </div>
+      <label>Anything else?<textarea name="message" rows="3" placeholder="About 300 paper bills a month from 12 clients"></textarea></label>
+      <button class="btn" type="submit">Send <svg class="ic go"><use href="#i-arrow"/></svg></button>
+      <div class="notice" id="sent"><svg class="ic" style="width:20px;height:20px"><use href="#i-check"/></svg><span id="sentText">Thank you — we'll get back to you within one business day.</span></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="hills" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path class="h1" d="M0 46 C180 6 360 30 540 28 S900 0 1080 24 S1320 40 1440 18 V80 H0z"/>
+    <path class="h2" d="M0 62 C200 30 420 58 640 46 S1020 24 1220 46 S1380 58 1440 50 V80 H0z"/>
+  </svg>
+  <div class="wrap fgrid">
+    <div>
+      <a class="flogo" href="#top"><img src="assets/logo-full.png" alt="Just Relax Bookkeeping — Effortless Accounting. Real Peace of Mind."></a>
+      <p style="max-width:340px;opacity:.85">Bookkeeping automation built by bookkeepers. You approve every entry.</p>
+      <p style="max-width:340px;opacity:.7;font-size:.85rem">Works with QuickBooks Online. QuickBooks is a trademark of Intuit Inc.; we are not affiliated with or endorsed by Intuit.</p>
+    </div>
+    <div><h4>Site</h4><a href="#how">How it works</a><a href="#what">What we automate</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+  </div>
+  <div class="wrap fbot">© <span id="yr">2026</span> Just Relax Bookkeeping · Ontario, Canada</div>
+</footer>
+
+<!-- the design panel stays in the code but is not shown on the public site -->
+<button id="dp-toggle" aria-expanded="false" style="display:none">Design</button>
+<div id="dp" style="display:none"></div>
+
+<div class="mback" id="buy" hidden><div class="mbox" role="dialog" aria-modal="true" id="buyBox"></div></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/shop.js"></script>
+</body>
+</html>

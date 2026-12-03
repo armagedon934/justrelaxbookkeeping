@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Just Relax Bookkeeping</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>.doc{max-width:760px;margin:0 auto;padding:48px 20px 80px}.doc h1{margin-bottom:.2em}.doc h2{margin-top:1.6em;font-size:1.3rem}.doc p,.doc li{color:var(--text);line-height:1.7}</style>
+</head>
+<body>
+<!-- A plain-language draft (PIPEDA style; Quebec: Law 25). Have a lawyer in Ontario read it before you start selling. -->
+<main class="doc">
+  <p><a href="index.html">← Back to the site</a></p>
+  <h1>Privacy</h1>
+  <p class="muted">Just Relax Assistant · last updated November 2026</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>Your clients' documents and your QuickBooks data stay on your computer and in your QuickBooks.</li>
+    <li>To read a document or do a task, the program sends only what that task needs to our processing service provider (Anthropic) through our server. Under Anthropic's business terms it is not used to train their models.</li>
+    <li>We never see your QuickBooks password — you sign in yourself.</li>
+    <li>We don't sell your information or share it for advertising.</li>
+  </ul>
+
+  <h2>What we keep</h2>
+  <ul>
+    <li><b>Your account:</b> name, e-mail, plan, license key, payment records (card payments are handled by Stripe; we never see the card number).</li>
+    <li><b>Your computers:</b> a code that identifies each activated computer and the computer's name as Windows reports it — never your files.</li>
+    <li><b>Usage:</b> how much processing each key used each month, so we can bill fairly and keep plans within their limits. Not the content of your work.</li>
+    <li><b>Support reports:</b> only if you send us one. It holds the program's logs, version and settings — no documents, no conversations, no keys.</li>
+  </ul>
+
+  <h2>What stays on your computer</h2>
+  <p>The conversation in the program is stored on your computer, encrypted with Windows so that only your Windows account can read it. What the program learns about your office (rules, names, lessons, the list of records it entered) and its daily backup copies are kept in folders only your Windows account can open. Pictures you send from your phone go straight to your computer over your own Wi-Fi.</p>
+
+  <h2>Service providers</h2>
+  <ul>
+    <li><b>Anthropic</b> (processing). When the program works on a task, the task's text and the documents it needs pass through our server to Anthropic and back. Our server does not store them; it only counts how much was used. See Anthropic's <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">commercial terms</a> and <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</li>
+    <li><b>OpenAI</b> — only if your office chooses to connect its own ChatGPT account in the program (not part of the standard plans). While it works, the task's text and documents go to OpenAI under your own agreement with OpenAI.</li>
+    <li><b>Telegram</b> — only if you turn on work notifications. They say only what kind of work, how many records, the time and whether it finished — never names, amounts, document text or QuickBooks data.</li>
+    <li><b>Stripe</b> (payments) and our hosting provider for the license server.</li>
+  </ul>
+  <p>Some of these providers may process data outside Canada (for example in the United States). We choose providers that protect it under their own contracts and laws.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us what we keep about you, ask us to correct it, or ask us to delete your account. Write to us and we answer within 30 days.</p>
+
+  <h2>Contact</h2>
+  <p><span data-site="email">See the contact section on our site.</span></p>
+</main>
+<script src="assets/config.js"></script>
+<script>(function(){var e=(window.SITE||{}).email;document.querySelectorAll('[data-site="email"]').forEach(function(x){if(e)x.innerHTML='<a href="mailto:'+e+'">'+e+'</a>';});})();</script>
+</body>
+</html>
