@@ -14,11 +14,11 @@ window.SITE = {
 
   // The program download (GitHub Releases). For a new version change these four
   // lines: the link and SHA-256 come from SHA256_INSTALLER.bat / the release page.
-  downloadUrl: "https://github.com/armagedon934/just-relax-assistant/releases/download/v1.2.0/JustRelaxAssistant-Setup-1.2.0.exe",
-  releasePage: "https://github.com/armagedon934/just-relax-assistant/releases/tag/v1.2.0",
-  version: "1.2.0",
+  downloadUrl: "https://github.com/armagedon934/just-relax-assistant/releases/download/v1.2.1/JustRelaxAssistant-Setup-1.2.1.exe",
+  releasePage: "https://github.com/armagedon934/just-relax-assistant/releases/tag/v1.2.1",
+  version: "1.2.1",
   sizeMB: "113",
-  sha256: "75fc833ff034c9138915156b295b10dcfaa1c3fb0f8bfe65a3ce5e139fc4262d",
+  sha256: "a643734f27d486baba22e1d2ccaddc7e0564e445f609a78e990ec4fb2975fe24",
 
   // The contact form: a Formspree endpoint (free at formspree.io), e.g.
   // "https://formspree.io/f/abcdwxyz". Empty = the form opens the visitor's e-mail.
